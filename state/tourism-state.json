@@ -1,8 +1,13 @@
 {
   "sources": {
     "enjoytokyo-tokyo-art-events": {
-      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2008216/",
+      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2073402/",
       "seenItemIds": [
+        "https://www.enjoytokyo.jp/event/2073402/",
+        "https://www.enjoytokyo.jp/event/2082863/",
+        "https://www.enjoytokyo.jp/event/2077497/",
+        "https://www.enjoytokyo.jp/event/2066312/",
+        "https://www.enjoytokyo.jp/event/2082894/",
         "https://www.enjoytokyo.jp/event/2008216/",
         "https://www.enjoytokyo.jp/event/2068110/",
         "https://www.enjoytokyo.jp/event/2037715/",
@@ -97,12 +102,7 @@
         "https://www.enjoytokyo.jp/event/2080591/",
         "https://www.enjoytokyo.jp/event/2086017/",
         "https://www.enjoytokyo.jp/event/2090204/",
-        "https://www.enjoytokyo.jp/event/2070806/",
-        "https://www.enjoytokyo.jp/event/2076629/",
-        "https://www.enjoytokyo.jp/event/2084057/",
-        "https://www.enjoytokyo.jp/event/2090222/",
-        "https://www.enjoytokyo.jp/event/2067214/",
-        "https://www.enjoytokyo.jp/event/2090196/"
+        "https://www.enjoytokyo.jp/event/2070806/"
       ]
     },
     "walkerplus-kanto-art-events": {
@@ -211,8 +211,9 @@
       ]
     },
     "artscape-kantou-exhibitions": {
-      "lastSeenItemId": "https://artscape.jp/exhibitions/84763/",
+      "lastSeenItemId": "https://artscape.jp/exhibitions/82736/",
       "seenItemIds": [
+        "https://artscape.jp/exhibitions/82736/",
         "https://artscape.jp/exhibitions/84763/",
         "https://artscape.jp/exhibitions/84932/",
         "https://artscape.jp/exhibitions/84869/",
@@ -311,8 +312,7 @@
         "https://artscape.jp/exhibitions/65598/",
         "https://artscape.jp/exhibitions/64496/",
         "https://artscape.jp/exhibitions/63403/",
-        "https://artscape.jp/exhibitions/60764/",
-        "https://artscape.jp/exhibitions/60624/"
+        "https://artscape.jp/exhibitions/60764/"
       ]
     },
     "scienceportal-exhibition-events": {
