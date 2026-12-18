@@ -14,6 +14,7 @@ description: GitHub Actions ワークフローの新規作成・編集時に、�
 2. **フルコミット SHA 固定**:
    - すべての外部 `uses:` は 40 桁のコミット SHA で固定し、末尾にバージョンコメントを付ける（例: `uses: actions/checkout@<sha> # v7.0.1`）。
    - SHA は `gh api repos/<owner>/<repo>/git/ref/tags/<tag>` で取得する（annotated tag の場合は `git/tags/<sha>` を辿って commit SHA を取得する）。
+   - このリポジトリは `allowed_actions: "selected"`（GitHub 公式 Action 以外のサードパーティ Action は完全 SHA ホワイトリスト制）を採用しているため、新しいサードパーティ Action を追加・更新した場合はリポジトリ設定（`actions/permissions/selected-actions`）にもフル SHA を登録すること。
 3. **Credential 保護**:
    - `git push` を行わないジョブでは `actions/checkout` に `persist-credentials: false` を指定する。
    - `monitor-state` ブランチへ push する監視ジョブのみ、デフォルトの credential 保持を維持する。
