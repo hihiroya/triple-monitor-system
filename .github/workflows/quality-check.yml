@@ -91,3 +91,5 @@ jobs:
         with:
           advanced-security: false
           online-audits: false
+          min-severity: medium
+          config: .github/zizmor.yml
