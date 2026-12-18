@@ -1,0 +1,17 @@
+rules:
+  dangerous-triggers:
+    ignore:
+      # dependabot-auto-merge.yml は PR コードを一切 checkout/実行せず、
+      # Actions event policy で 1 ファイル限定許可・単体テスト済みのため除外する。
+      - dependabot-auto-merge.yml
+  artipacked:
+    ignore:
+      # 以下の監視・初期化ワークフローは monitor-state ブランチへ git push するため
+      # actions/checkout の credential 保持が必要（artifact には .git を含めない）。
+      - initialize-monitor-state.yml
+      - notion-monitor.yml
+      - public-site-monitor.yml
+      - rss-monitor.yml
+      - tourism-monitor.yml
+      - x-profile-monitor.yml
+      - x-twitter-monitor.yml

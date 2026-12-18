@@ -1,0 +1,131 @@
+name: Security Audit
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 毎週月曜 00:00 UTC (09:00 JST) に実行
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: security-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ">=24.22.1 <25"
+          check-latest: true
+          cache: npm
+
+      - name: Setup npm
+        uses: ./.github/actions/setup-npm
+
+      - name: Run full npm audit
+        id: audit
+        run: |
+          set +e
+          npm audit --json > audit-report.json
+          status=$?
+          set -e
+          echo "exit_code=${status}" >> "$GITHUB_OUTPUT"
+
+      - name: Sync security audit issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const fs = require('node:fs');
+            const { owner, repo } = context.repo;
+            const title = '[Security] npm audit 脆弱性レポート';
+            const report = JSON.parse(fs.readFileSync('audit-report.json', 'utf8'));
+            const counts = report.metadata?.vulnerabilities || {};
+            const total = Number(counts.total || 0);
+
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner,
+              repo,
+              state: 'open',
+              per_page: 100
+            });
+            const existing = issues.find((issue) => !issue.pull_request && issue.title === title);
+
+            if (total === 0) {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body: '定期 `npm audit` で脆弱性が 0 件になったため自動クローズします。'
+                });
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  state: 'closed'
+                });
+              }
+              core.info('No vulnerabilities detected.');
+              return;
+            }
+
+            const entries = Object.entries(report.vulnerabilities || {})
+              .map(([name, info]) => {
+                const fix = info.fixAvailable === true
+                  ? '`npm audit fix`'
+                  : info.fixAvailable && typeof info.fixAvailable === 'object'
+                    ? `${info.fixAvailable.name}@${info.fixAvailable.version}${info.fixAvailable.isSemVerMajor ? ' (breaking)' : ''}`
+                    : '修正待ち';
+                return `| \`${name}\` | ${info.severity} | ${info.isDirect ? 'direct' : 'transitive'} | ${fix} |`;
+              })
+              .sort()
+              .join('\n');
+
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const body = [
+              '定期セキュリティ監査（`Security Audit`）で `npm audit` の脆弱性を検出しました。',
+              '',
+              `- **Total**: ${total} (Critical: ${counts.critical || 0}, High: ${counts.high || 0}, Moderate: ${counts.moderate || 0}, Low: ${counts.low || 0})`,
+              `- **Run**: ${runUrl}`,
+              '',
+              '| Package | Severity | Type | Fix |',
+              '| --- | --- | --- | --- |',
+              entries,
+              '',
+              '### 対応メモ',
+              '- `npm audit fix --ignore-scripts` で解消可能な項目は PR を作成して修正してください。',
+              '- 上流修正待ちの項目は、上流リリース後に Dependabot または次回監査で自動反映されます。'
+            ].join('\n');
+
+            if (existing) {
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body
+              });
+              core.info(`Updated existing security issue #${existing.number}.`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner,
+                repo,
+                title,
+                body
+              });
+              core.info(`Created security issue #${created.data.number}.`);
+            }

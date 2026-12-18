@@ -9,9 +9,7 @@ on:
         required: true
         default: false
 
-permissions:
-  contents: write
-  actions: read
+permissions: {}
 
 concurrency:
   group: monitor-state-initialization
@@ -22,6 +20,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && inputs.monitors-paused
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
     steps:
       - name: Verify old monitors are disabled and drained
         env:
@@ -43,12 +44,12 @@ jobs:
             done
           done
       - name: Checkout main code and migration snapshots
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
       - name: Setup Node.js
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ">=24.22.1 <25"
           check-latest: true
