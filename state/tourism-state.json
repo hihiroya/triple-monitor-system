@@ -1,8 +1,13 @@
 {
   "sources": {
     "enjoytokyo-tokyo-art-events": {
-      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2007328/",
+      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2094734/",
       "seenItemIds": [
+        "https://www.enjoytokyo.jp/event/2094734/",
+        "https://www.enjoytokyo.jp/event/2081724/",
+        "https://www.enjoytokyo.jp/event/2094730/",
+        "https://www.enjoytokyo.jp/event/2084068/",
+        "https://www.enjoytokyo.jp/event/2093236/",
         "https://www.enjoytokyo.jp/event/2007328/",
         "https://www.enjoytokyo.jp/event/2089282/",
         "https://www.enjoytokyo.jp/event/2084032/",
@@ -97,12 +102,7 @@
         "https://www.enjoytokyo.jp/event/2091431/",
         "https://www.enjoytokyo.jp/event/2094071/",
         "https://www.enjoytokyo.jp/event/2086003/",
-        "https://www.enjoytokyo.jp/event/2091477/",
-        "https://www.enjoytokyo.jp/event/2094753/",
-        "https://www.enjoytokyo.jp/event/2088577/",
-        "https://www.enjoytokyo.jp/event/2087276/",
-        "https://www.enjoytokyo.jp/event/2044314/",
-        "https://www.enjoytokyo.jp/event/2094066/"
+        "https://www.enjoytokyo.jp/event/2091477/"
       ]
     },
     "walkerplus-kanto-art-events": {
@@ -316,8 +316,17 @@
       ]
     },
     "scienceportal-exhibition-events": {
-      "lastSeenItemId": "https://scienceportal.jst.go.jp/events/19994/",
+      "lastSeenItemId": "https://scienceportal.jst.go.jp/events/20004/",
       "seenItemIds": [
+        "https://scienceportal.jst.go.jp/events/20004/",
+        "https://scienceportal.jst.go.jp/events/20003/",
+        "https://scienceportal.jst.go.jp/events/20002/",
+        "https://scienceportal.jst.go.jp/events/20001/",
+        "https://scienceportal.jst.go.jp/events/20000/",
+        "https://scienceportal.jst.go.jp/events/19999/",
+        "https://scienceportal.jst.go.jp/events/19998/",
+        "https://scienceportal.jst.go.jp/events/19997/",
+        "https://scienceportal.jst.go.jp/events/19996/",
         "https://scienceportal.jst.go.jp/events/19994/",
         "https://scienceportal.jst.go.jp/events/19993/",
         "https://scienceportal.jst.go.jp/events/19992/",
@@ -408,16 +417,7 @@
         "https://scienceportal.jst.go.jp/events/19896/",
         "https://scienceportal.jst.go.jp/events/19895/",
         "https://scienceportal.jst.go.jp/events/19894/",
-        "https://scienceportal.jst.go.jp/events/19893/",
-        "https://scienceportal.jst.go.jp/events/19892/",
-        "https://scienceportal.jst.go.jp/events/19891/",
-        "https://scienceportal.jst.go.jp/events/19890/",
-        "https://scienceportal.jst.go.jp/events/19889/",
-        "https://scienceportal.jst.go.jp/events/19888/",
-        "https://scienceportal.jst.go.jp/events/19887/",
-        "https://scienceportal.jst.go.jp/events/19886/",
-        "https://scienceportal.jst.go.jp/events/19885/",
-        "https://scienceportal.jst.go.jp/events/19884/"
+        "https://scienceportal.jst.go.jp/events/19893/"
       ]
     },
     "nmri-mail-news": {
