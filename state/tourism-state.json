@@ -1,8 +1,14 @@
 {
   "sources": {
     "enjoytokyo-tokyo-art-events": {
-      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2094734/",
+      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2094753/",
       "seenItemIds": [
+        "https://www.enjoytokyo.jp/event/2094753/",
+        "https://www.enjoytokyo.jp/event/2044314/",
+        "https://www.enjoytokyo.jp/event/2093912/",
+        "https://www.enjoytokyo.jp/event/2096784/",
+        "https://www.enjoytokyo.jp/event/2091315/",
+        "https://www.enjoytokyo.jp/event/2096702/",
         "https://www.enjoytokyo.jp/event/2094734/",
         "https://www.enjoytokyo.jp/event/2081724/",
         "https://www.enjoytokyo.jp/event/2094730/",
@@ -96,13 +102,7 @@
         "https://www.enjoytokyo.jp/event/2037715/",
         "https://www.enjoytokyo.jp/event/2094783/",
         "https://www.enjoytokyo.jp/event/2009059/",
-        "https://www.enjoytokyo.jp/event/2086007/",
-        "https://www.enjoytokyo.jp/event/2093975/",
-        "https://www.enjoytokyo.jp/event/2091482/",
-        "https://www.enjoytokyo.jp/event/2091431/",
-        "https://www.enjoytokyo.jp/event/2094071/",
-        "https://www.enjoytokyo.jp/event/2086003/",
-        "https://www.enjoytokyo.jp/event/2091477/"
+        "https://www.enjoytokyo.jp/event/2086007/"
       ]
     },
     "walkerplus-kanto-art-events": {
