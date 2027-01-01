@@ -1,8 +1,13 @@
 {
   "sources": {
     "enjoytokyo-tokyo-art-events": {
-      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2011079/",
+      "lastSeenItemId": "https://www.enjoytokyo.jp/event/2096614/",
       "seenItemIds": [
+        "https://www.enjoytokyo.jp/event/2096614/",
+        "https://www.enjoytokyo.jp/event/2096612/",
+        "https://www.enjoytokyo.jp/event/2098024/",
+        "https://www.enjoytokyo.jp/event/2085977/",
+        "https://www.enjoytokyo.jp/event/2098228/",
         "https://www.enjoytokyo.jp/event/2011079/",
         "https://www.enjoytokyo.jp/event/2070851/",
         "https://www.enjoytokyo.jp/event/2097953/",
@@ -97,17 +102,13 @@
         "https://www.enjoytokyo.jp/event/2096611/",
         "https://www.enjoytokyo.jp/event/2082877/",
         "https://www.enjoytokyo.jp/event/2093913/",
-        "https://www.enjoytokyo.jp/event/2096669/",
-        "https://www.enjoytokyo.jp/event/2096621/",
-        "https://www.enjoytokyo.jp/event/2094977/",
-        "https://www.enjoytokyo.jp/event/2096643/",
-        "https://www.enjoytokyo.jp/event/2086009/",
-        "https://www.enjoytokyo.jp/event/2096603/"
+        "https://www.enjoytokyo.jp/event/2096669/"
       ]
     },
     "walkerplus-kanto-art-events": {
-      "lastSeenItemId": "https://www.walkerplus.com/event/ar0314e627092/",
+      "lastSeenItemId": "https://www.walkerplus.com/event/ar0313e629309/",
       "seenItemIds": [
+        "https://www.walkerplus.com/event/ar0313e629309/",
         "https://www.walkerplus.com/event/ar0314e627092/",
         "https://www.walkerplus.com/event/ar0313e623569/",
         "https://www.walkerplus.com/event/ar0313e625582/",
@@ -206,8 +207,7 @@
         "https://www.walkerplus.com/event/ar0313e584095/",
         "https://www.walkerplus.com/event/ar0313e597484/",
         "https://www.walkerplus.com/event/ar0311e586251/",
-        "https://www.walkerplus.com/event/ar0313e596965/",
-        "https://www.walkerplus.com/event/ar0313e591097/"
+        "https://www.walkerplus.com/event/ar0313e596965/"
       ]
     },
     "artscape-kantou-exhibitions": {
